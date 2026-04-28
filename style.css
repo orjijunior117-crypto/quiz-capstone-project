@@ -1,6 +1,6 @@
 body{
     font-family: Arial,sans-serif;
-    background: #f2f2f254;
+    background: rgb(97, 96, 96);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -10,11 +10,12 @@ body{
 
 .quiz-container{
     background-color: black;
+    color: white;
     width: 400px;
     padding: 20px;
     border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-
+    box-shadow: 0 0 10px rgb(20, 20, 20);
+    border: 8px;
 }
 
 #question-number{
@@ -37,14 +38,15 @@ body{
 .option{
     padding: 10px;
     border: none;
-    background: black;
-    border-radius: 5px;
+    background: rgb(0, 0, 0);
+    color: white;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 14px;
 }
 
 .option:hover{
-    background: #d4d4d400;
+    background: rgb(255, 68, 0);
 }
 
 .option:disabled{
@@ -66,7 +68,7 @@ body{
 }
 
 #next-btn:disabled{
-    background: rgba(223, 36, 3, 0.849);
+    background: rgb(44, 43, 43);
 }
 
 .hide{
