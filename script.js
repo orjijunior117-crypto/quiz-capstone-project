@@ -1,25 +1,25 @@
 const questions = [
     {
-        question:"who is president of Nigeria?",
-        options:["Tinubu","orji","ibim","mrs hope"],
+        question:"what country has the largest number of internet users?",
+        options:["china","Nigeria","Brazil","USA"],
         answer:0
     },
     
      {
-        question:"who is the CEO of apple?",
-        options:["ibim","tim cook","orji","mrs hope"],
+        question:"what is the largest continent?",
+        options:["Africa","Asia","Europe","Australia"],
         answer:1
     },
 
      {
-        question:"how much does an AMG cost?",
-        options:["10million","20million","80-600million","6million"],
+        question:"what is the world's most populated city?",
+        options:["Delhi","shanghai","Tokyo","indian"],
         answer:2
     },
 
      {
-        question:"who is the CEO of Telsa?",
-        options:["mark zurgerbeg","orji","ibim","Elon musk"],
+        question:"what is the largest desert in the world?",
+        options:["sahara Desert","Gobi Desert","Arabian Desert","Antarctic Desert"],
         answer:3
     }
 ];
@@ -100,6 +100,41 @@ function showResult(){
     resultBox.classList.remove("hide");
     scoreText.textContent=score + "/" +
 questions.length;
+}
+
+let timeLeft = 10; // seconds
+let timer = document.getElementById("timer");
+
+let countdown = setInterval(function () {
+    timeLeft--;
+    timer.textContent = "Time:  " + timeLeft;
+
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        alert("Time is up!");
+        endQuiz(); // function to finish quiz
+    }
+}, 
+   1000);
+
+   function startTimer() {
+    timeLeft = 10;
+    countdown = setInterval(updateTimer, 1000);
+   }
+
+   function updateTimer() {
+    timeLeft--;
+    timer.textContent = "Time: " + timeLeft;
+
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        nextQuestion(); //move to next question
+    }
+   }
+
+function endQuiz() {
+    // Disable answers or show score
+    alert("Quiz ended!");
 }
 
 loadQuestion();
